@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Foundations Course — UmkhoAI Research Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --ink: #B91C1C;
+  --paper: #ffffff;
+  --accent: #B91C1C;
+  --accent2: #991B1B;
+  --accent3: #7F1D1D;
+  --soft: #FEF2F2;
+  --muted: #9f2424;
+  --line: rgba(185,28,28,0.18);
+  --card: #ffffff;
+  --tag-bg: #B91C1C;
+  --tag-txt: #ffffff;
+  --mono: 'IBM Plex Mono', monospace;
+  --head: 'Syne', sans-serif;
+  --body: 'DM Sans', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7;overflow-x:hidden}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:0 2rem}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:56px;gap:1rem}
+.nav-logo{font-family:var(--head);font-weight:800;font-size:1.1rem;letter-spacing:-0.02em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{font-size:0.82rem;font-weight:500;color:var(--muted);text-decoration:none;letter-spacing:0.04em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{font-family:var(--mono);font-size:0.75rem;background:#B91C1C;color:#ffffff;padding:6px 14px;border-radius:4px;text-decoration:none;letter-spacing:0.04em;transition:background .2s}
+.nav-cta:hover{background:#7F1D1D}
+.progress-bar{position:fixed;top:56px;left:0;width:0%;height:2px;background:var(--accent);z-index:101;transition:width .1s}
+
+/* HERO */
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:6rem 2rem 4rem;max-width:1200px;margin:0 auto;position:relative}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--tag-bg);color:var(--tag-txt);font-family:var(--mono);font-size:0.72rem;padding:5px 12px;border-radius:3px;letter-spacing:0.08em;margin-bottom:2rem}
+.hero-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+h1.hero-title{font-family:var(--head);font-weight:800;font-size:clamp(3rem,6vw,5.5rem);line-height:1.0;letter-spacing:-0.03em;max-width:900px}
+h1.hero-title em{font-style:normal;color:var(--accent)}
+.hero-sub{font-size:1.15rem;color:var(--muted);max-width:580px;margin-top:1.5rem;font-weight:300}
+.hero-meta{display:flex;flex-wrap:wrap;gap:2rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--line)}
+.hero-stat{display:flex;flex-direction:column;gap:2px}
+.hero-stat strong{font-family:var(--head);font-weight:700;font-size:1.8rem;letter-spacing:-0.04em;color:var(--accent)}
+.hero-stat small{font-family:var(--mono);font-size:0.7rem;color:var(--muted);letter-spacing:0.05em;text-transform:uppercase}
+.hero-scroll{position:absolute;bottom:2rem;right:2rem;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:0.7rem;color:var(--muted)}
+.hero-scroll span{display:inline-block;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* MODULES NAV */
+.course-nav{background:#991B1B;padding:1.5rem 2rem;position:sticky;top:56px;z-index:90}
+.course-nav-inner{max-width:1200px;margin:0 auto;display:flex;gap:0.5rem;flex-wrap:wrap}
+.module-tab{font-family:var(--mono);font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.5);background:transparent;border:1px solid rgba(255,255,255,0.15);padding:5px 12px;border-radius:3px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.module-tab:hover,.module-tab.active{color:#ffffff;background:#7F1D1D;border-color:#7F1D1D}
+
+/* SECTIONS */
+.module-section{padding:5rem 2rem;border-bottom:1px solid var(--line)}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-header{display:flex;align-items:flex-start;gap:2rem;margin-bottom:3rem}
+.section-num{font-family:var(--mono);font-size:0.7rem;color:var(--accent);letter-spacing:0.1em;margin-top:4px;white-space:nowrap}
+.section-title{font-family:var(--head);font-weight:700;font-size:clamp(2rem,4vw,3rem);letter-spacing:-0.02em;line-height:1.1}
+.section-title em{font-style:normal;color:var(--accent)}
+
+/* CONTENT BLOCKS */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.four-col{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+@media(max-width:900px){.two-col{grid-template-columns:1fr}.three-col{grid-template-columns:1fr 1fr}.four-col{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.three-col,.four-col{grid-template-columns:1fr}}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1.5rem;position:relative;overflow:hidden}
+.card-accent{border-top:3px solid var(--accent)}
+.card-accent2{border-top:3px solid var(--accent2)}
+.card-accent3{border-top:3px solid var(--accent3)}
+.card h3{font-family:var(--head);font-weight:700;font-size:1.1rem;letter-spacing:-0.01em;margin-bottom:0.75rem}
+.card p{color:var(--muted);font-size:0.92rem;line-height:1.6}
+.card .icon{font-size:2rem;margin-bottom:0.75rem}
+.card-tag{font-family:var(--mono);font-size:0.65rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem;display:block}
+
+/* CONCEPT BOX */
+.concept{background:var(--soft);border-left:3px solid var(--accent);padding:1.5rem;border-radius:0 8px 8px 0;margin:2rem 0}
+.concept strong{font-family:var(--head);font-weight:700;display:block;margin-bottom:0.5rem;font-size:1rem}
+
+/* CODE BLOCK */
+.code{background:#7F1D1D;color:#d4f7d0;font-family:var(--mono);font-size:0.82rem;padding:1.25rem 1.5rem;border-radius:8px;overflow-x:auto;margin:1.5rem 0;line-height:1.8}
+.code .cm{color:#666}.code .ck{color:#7dd3fc}.code .cs{color:#fde68a}.code .cn{color:#d4f7d0}.code .cc{color:#f9a8d4}
+
+/* PIPELINE */
+.pipeline{display:flex;align-items:center;gap:0;overflow-x:auto;padding:1rem 0;margin:2rem 0}
+.pipe-step{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem 1.25rem;white-space:nowrap;flex-shrink:0}
+.pipe-step strong{display:block;font-family:var(--head);font-weight:700;font-size:0.9rem}
+.pipe-step small{font-family:var(--mono);font-size:0.68rem;color:var(--muted);letter-spacing:0.04em}
+.pipe-arrow{color:var(--accent);font-size:1.5rem;padding:0 0.5rem;flex-shrink:0}
+
+/* ARCHITECTURE SELECTOR */
+.arch-container{background:#7F1D1D;border-radius:12px;overflow:hidden;margin:2rem 0}
+.arch-header{padding:2rem 2rem 1rem;border-bottom:1px solid rgba(255,255,255,0.08)}
+.arch-header h3{font-family:var(--head);font-weight:700;font-size:1.3rem;color:#ffffff}
+.arch-header p{font-size:0.85rem;color:rgba(255,255,255,0.5);margin-top:0.5rem}
+.arch-diamond{color:var(--accent);font-size:1.2rem;margin-right:8px}
+.arch-tabs{display:flex;gap:0;border-bottom:1px solid rgba(255,255,255,0.08)}
+.arch-tab{padding:1rem 1.5rem;cursor:pointer;font-family:var(--mono);font-size:0.75rem;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.5);border-bottom:2px solid transparent;transition:all .2s;flex:1;text-align:center}
+.arch-tab:hover{color:rgba(255,255,255,0.8)}
+.arch-tab.active{color:#ffffff;border-bottom-color:var(--accent)}
+.arch-panel{display:none;padding:2rem;animation:fadeIn .3s ease}
+.arch-panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.arch-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem}
+.arch-item{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:1.25rem}
+.arch-item h4{font-family:var(--head);font-weight:700;font-size:0.95rem;color:#ffffff;margin-bottom:0.5rem}
+.arch-item p{font-size:0.83rem;color:rgba(255,255,255,0.55);line-height:1.6}
+.arch-item .tech-tag{display:inline-block;font-family:var(--mono);font-size:0.62rem;background:rgba(212,82,10,0.2);color:#f87845;padding:2px 8px;border-radius:3px;margin:0.25rem 0.25rem 0 0;letter-spacing:0.04em}
+.arch-item .tech-tag.green{background:rgba(26,107,74,0.25);color:#4ade80}
+.arch-item .tech-tag.blue{background:rgba(30,58,110,0.3);color:#7dd3fc}
+
+/* SYSTEM DIAGRAM */
+.sys-diagram{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:1.5rem;margin-top:1.5rem}
+.sys-layer{display:flex;align-items:center;gap:1rem;margin:0.75rem 0}
+.sys-layer-label{font-family:var(--mono);font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.4);width:90px;text-align:right;flex-shrink:0}
+.sys-layer-bar{flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:0.75rem 1rem;display:flex;gap:0.5rem;flex-wrap:wrap}
+.sys-node{font-family:var(--mono);font-size:0.68rem;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.75);padding:3px 10px;border-radius:3px;letter-spacing:0.04em}
+.sys-node.hot{background:rgba(212,82,10,0.25);color:#f87845}
+.sys-node.cool{background:rgba(26,107,74,0.2);color:#4ade80}
+.sys-node.cold{background:rgba(30,58,110,0.25);color:#7dd3fc}
+.sys-connector{color:rgba(255,255,255,0.2);text-align:center;font-size:0.8rem;margin:0.25rem 0}
+
+/* CHAT WIDGET */
+.chat-container{background:#7F1D1D;border-radius:12px;overflow:hidden;margin:2rem 0}
+.chat-header{padding:1rem 1.5rem;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:0.75rem}
+.chat-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.5s infinite}
+.chat-header-text{font-family:var(--head);font-weight:700;font-size:0.95rem;color:#ffffff}
+.chat-header-sub{font-family:var(--mono);font-size:0.65rem;color:rgba(255,255,255,0.4);letter-spacing:0.04em}
+.chat-lang-bar{padding:0.75rem 1.5rem;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;gap:0.5rem;flex-wrap:wrap}
+.lang-btn{font-family:var(--mono);font-size:0.65rem;padding:4px 10px;border-radius:3px;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.5);cursor:pointer;background:transparent;transition:all .2s;letter-spacing:0.04em}
+.lang-btn:hover,.lang-btn.active{background:var(--accent);border-color:var(--accent);color:#ffffff}
+.chat-messages{padding:1.5rem;min-height:260px;max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:1rem}
+.msg{display:flex;gap:0.75rem;align-items:flex-start}
+.msg.user{flex-direction:row-reverse}
+.msg-bubble{padding:0.75rem 1rem;border-radius:12px;font-size:0.88rem;max-width:76%;line-height:1.6}
+.msg.ai .msg-bubble{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.85);border-radius:4px 12px 12px 12px}
+.msg.user .msg-bubble{background:var(--accent);color:#fff;border-radius:12px 4px 12px 12px}
+.msg-avatar{width:28px;height:28px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:0.65rem;color:#fff;flex-shrink:0;font-weight:500}
+.msg.ai .msg-avatar{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.6)}
+.typing{display:flex;gap:3px;align-items:center;padding:0.5rem 0}
+.typing span{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.3);animation:blink 1.2s infinite}
+.typing span:nth-child(2){animation-delay:0.2s}.typing span:nth-child(3){animation-delay:0.4s}
+@keyframes blink{0%,80%,100%{transform:scale(0.8);opacity:0.3}40%{transform:scale(1);opacity:1}}
+.chat-input-row{padding:1rem 1.5rem;border-top:1px solid rgba(255,255,255,0.08);display:flex;gap:0.75rem}
+.chat-input{flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:0.65rem 1rem;color:#ffffff;font-family:var(--body);font-size:0.88rem;outline:none;transition:border-color .2s}
+.chat-input:focus{border-color:var(--accent)}
+.chat-input::placeholder{color:rgba(255,255,255,0.3)}
+.chat-send{background:var(--accent);border:none;color:#fff;padding:0.65rem 1.25rem;border-radius:8px;font-family:var(--mono);font-size:0.75rem;cursor:pointer;letter-spacing:0.04em;transition:background .2s}
+.chat-send:hover{background:#7F1D1D}
+.chat-quick{padding:0.75rem 1.5rem;border-top:1px solid rgba(255,255,255,0.05);display:flex;gap:0.5rem;flex-wrap:wrap}
+.quick-btn{font-family:var(--mono);font-size:0.65rem;padding:4px 10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);border-radius:4px;cursor:pointer;transition:all .2s}
+.quick-btn:hover{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.8)}
+
+/* CASE STUDIES */
+.case-study{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:2rem 0}
+.case-header{background:#991B1B;padding:1.5rem;display:flex;align-items:center;gap:1rem}
+.case-num{font-family:var(--mono);font-size:2rem;font-weight:500;color:var(--accent);line-height:1}
+.case-title{font-family:var(--head);font-weight:700;font-size:1.2rem;color:#ffffff}
+.case-sub{font-size:0.82rem;color:rgba(255,255,255,0.5);margin-top:2px}
+.case-body{padding:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+@media(max-width:700px){.case-body{grid-template-columns:1fr}}
+.case-task,.case-skill{background:var(--soft);border-radius:8px;padding:1.25rem}
+.case-task h4,.case-skill h4{font-family:var(--head);font-weight:700;font-size:0.9rem;margin-bottom:0.75rem;letter-spacing:-0.01em}
+.case-task ul,.case-skill ul{list-style:none;display:flex;flex-direction:column;gap:0.5rem}
+.case-task li,.case-skill li{font-size:0.88rem;color:var(--muted);display:flex;gap:0.5rem;align-items:flex-start}
+.case-task li::before{content:"→";color:var(--accent);flex-shrink:0}
+.case-skill li::before{content:"✓";color:var(--accent2);flex-shrink:0}
+.case-action{padding:0 1.5rem 1.5rem}
+.case-btn{display:inline-block;font-family:var(--mono);font-size:0.75rem;background:#B91C1C;color:#ffffff;padding:8px 18px;border-radius:4px;text-decoration:none;letter-spacing:0.04em;cursor:pointer;border:none;transition:background .2s}
+.case-btn:hover{background:#7F1D1D}
+
+/* VIDEO SECTION */
+.video-card{background:#7F1D1D;border-radius:12px;overflow:hidden;margin:2rem 0;cursor:pointer}
+.video-thumb{position:relative;height:320px;background:linear-gradient(135deg,#0d1b2a 0%,#1a3355 50%,#0f2540 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.video-thumb::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 30px,rgba(255,255,255,0.02) 30px,rgba(255,255,255,0.02) 31px),repeating-linear-gradient(90deg,transparent,transparent 30px,rgba(255,255,255,0.02) 30px,rgba(255,255,255,0.02) 31px)}
+.play-btn{width:72px;height:72px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;z-index:1;transition:transform .2s,background .2s}
+.play-btn:hover{transform:scale(1.08);background:#b84008}
+.play-icon{width:0;height:0;border-top:14px solid transparent;border-bottom:14px solid transparent;border-left:22px solid #fff;margin-left:4px}
+.video-overlay-text{position:absolute;bottom:1.5rem;left:1.5rem;right:1.5rem;z-index:1}
+.video-overlay-text h3{font-family:var(--head);font-weight:700;font-size:1.4rem;color:#fff;letter-spacing:-0.02em}
+.video-overlay-text p{font-family:var(--mono);font-size:0.72rem;color:rgba(255,255,255,0.55);margin-top:4px;letter-spacing:0.04em}
+.video-embed{display:none;position:relative;padding-bottom:56.25%;height:0}
+.video-embed iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.video-footer{padding:1.25rem 1.5rem;border-top:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center}
+.video-footer p{font-size:0.83rem;color:rgba(255,255,255,0.5)}
+.video-footer strong{font-family:var(--head);font-weight:700;color:#ffffff;font-size:0.9rem}
+
+/* QUIZ */
+.quiz-box{background:var(--soft);border-radius:12px;padding:2rem;margin:2rem 0}
+.quiz-box h3{font-family:var(--head);font-weight:700;font-size:1.15rem;margin-bottom:1.5rem;letter-spacing:-0.01em}
+.quiz-question{margin-bottom:1.5rem}
+.quiz-question p{font-weight:500;margin-bottom:0.75rem;font-size:0.95rem}
+.quiz-options{display:flex;flex-direction:column;gap:0.5rem}
+.quiz-opt{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:0.65rem 1rem;cursor:pointer;font-size:0.88rem;transition:all .2s;text-align:left;display:flex;align-items:center;gap:0.75rem}
+.quiz-opt:hover{border-color:var(--accent);background:#fff9f5}
+.quiz-opt.correct{background:#f0fff4;border-color:var(--accent2);color:var(--accent2)}
+.quiz-opt.wrong{background:#fff5f5;border-color:#c0392b;color:#c0392b}
+.quiz-opt input[type=radio]{accent-color:var(--accent)}
+.quiz-submit{background:#B91C1C;color:#ffffff;font-family:var(--mono);font-size:0.8rem;padding:10px 24px;border:none;border-radius:5px;cursor:pointer;letter-spacing:0.04em;margin-top:0.5rem;transition:background .2s}
+.quiz-submit:hover{background:var(--accent)}
+#quiz-result{margin-top:1rem;padding:0.75rem 1rem;border-radius:6px;font-size:0.9rem;display:none}
+#quiz-result.show{display:block}
+#quiz-result.pass{background:#f0fff4;color:var(--accent2);border-left:3px solid var(--accent2)}
+#quiz-result.fail{background:#fff5f5;color:#c0392b;border-left:3px solid #c0392b}
+
+/* FOOTER */
+footer{background:#7F1D1D;padding:3rem 2rem;margin-top:0}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
+.footer-brand{font-family:var(--head);font-weight:800;font-size:1.1rem;color:#ffffff}
+.footer-brand span{color:var(--accent)}
+.footer-txt{font-family:var(--mono);font-size:0.7rem;color:rgba(255,255,255,0.35);letter-spacing:0.04em}
+
+/* SCROLL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* BADGE */
+.badge{display:inline-block;font-family:var(--mono);font-size:0.65rem;padding:3px 8px;border-radius:3px;letter-spacing:0.04em;margin-right:0.25rem}
+.badge-orange{background:rgba(212,82,10,0.12);color:var(--accent)}
+.badge-green{background:rgba(26,107,74,0.1);color:var(--accent2)}
+.badge-blue{background:rgba(30,58,110,0.1);color:var(--accent3)}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:2.5rem;margin:2rem 0}
+.timeline::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:1px;background:var(--line)}
+.tl-item{position:relative;margin-bottom:2rem}
+.tl-dot{position:absolute;left:-2.5rem;top:4px;width:13px;height:13px;border-radius:50%;background:var(--accent);border:2px solid var(--paper)}
+.tl-item h4{font-family:var(--head);font-weight:700;font-size:1rem;margin-bottom:0.4rem;letter-spacing:-0.01em}
+.tl-item p{font-size:0.88rem;color:var(--muted);line-height:1.6}
+
+/* GLOSSARY */
+.glossary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin:2rem 0}
+.gloss-item{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem}
+.gloss-item dt{font-family:var(--head);font-weight:700;font-size:0.95rem;letter-spacing:-0.01em;color:var(--accent);margin-bottom:0.25rem}
+.gloss-item dd{font-size:0.85rem;color:var(--muted);line-height:1.55}
+
+/* RESPONSIVE */
+@media(max-width:768px){nav .nav-links{display:none}.hero{padding:4rem 1.5rem 3rem}.module-section{padding:3rem 1.5rem}.arch-grid{grid-template-columns:1fr}.arch-tabs{overflow-x:auto}}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#top">◈ <span>Umkho</span>AI Research Academy</a>
+    <ul class="nav-links">
+      <li><a href="#m1">Data</a></li>
+      <li><a href="#m2">ML</a></li>
+      <li><a href="#m3">Neural Nets</a></li>
+      <li><a href="#m4">Architecture</a></li>
+      <li><a href="#m5">Case Studies</a></li>
+      <li><a href="#m6">GitHub</a></li>
+    </ul>
+    <a class="nav-cta" href="#m5">Start Learning →</a>
+  </div>
+</nav>
+
+<!-- MODULE TABS -->
+<div class="course-nav" id="top">
+  <div class="course-nav-inner">
+    <button class="module-tab active" onclick="scrollTo('#m1')">01 · Data Fundamentals</button>
+    <button class="module-tab" onclick="scrollTo('#m2')">02 · Machine Learning</button>
+    <button class="module-tab" onclick="scrollTo('#m3')">03 · Neural Networks</button>
+    <button class="module-tab" onclick="scrollTo('#m4')">04 · System Architecture</button>
+    <button class="module-tab" onclick="scrollTo('#m5')">05 · Case Studies</button>
+    <button class="module-tab" onclick="scrollTo('#m6')">06 · GitHub for Researchers</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero reveal" id="hero-section">
+  <div class="hero-tag"><span class="dot"></span>LIVE COURSE · ~60 MIN · UMKHOAI RESEARCH ACADEMY</div>
+  <h1 class="hero-title">From Raw Data<br/>to <em>Sovereign AI</em></h1>
+  <p class="hero-sub">A hands-on introduction to data science, machine learning, and neural networks — built for South African news researchers working with UmkhoAI.</p>
+  <div class="hero-meta">
+    <div class="hero-stat"><strong>6</strong><small>Modules</small></div>
+    <div class="hero-stat"><strong>~60</strong><small>Minutes</small></div>
+    <div class="hero-stat"><strong>11</strong><small>SA Languages</small></div>
+    <div class="hero-stat"><strong>4</strong><small>Case Studies</small></div>
+    <div class="hero-stat"><strong>1</strong><small>Live AI to Test</small></div>
+  </div>
+  <div class="hero-scroll">Scroll to begin <span>↓</span></div>
+</section>
+
+<!-- ═══ MODULE 1: DATA ═══ -->
+<section class="module-section" id="m1">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-num">MODULE 01</span>
+      <h2 class="section-title">Data Training &amp;<br/><em>Data Science</em></h2>
+    </div>
+
+    <div class="two-col reveal">
+      <div>
+        <h3 style="font-family:var(--head);font-weight:700;font-size:1.4rem;letter-spacing:-0.02em;margin-bottom:1rem">What is Data?</h3>
+        <p style="color:var(--muted);margin-bottom:1rem">Data is any recorded observation — a tweet, a news article, a WhatsApp voice note transcript, a crime statistic. For AI, data is fuel. The quality, diversity, and volume of data determines how intelligent the system becomes.</p>
+        <div class="concept">
+          <strong>Key Insight for Researchers</strong>
+          When you file a story in a CMS, tag a source, or timestamp an interview recording — you are creating <em>structured data</em> that AI systems can learn from.
+        </div>
+        <p style="color:var(--muted)">There are three main data types you'll encounter:</p>
+      </div>
+      <div class="three-col" style="grid-template-columns:1fr;gap:0.75rem">
+        <div class="card card-accent">
+          <span class="card-tag">Type 01</span>
+          <h3>Structured Data</h3>
+          <p>Rows and columns — spreadsheets, databases. Example: voter rolls, budget tables, court records in CSV format.</p>
+        </div>
+        <div class="card card-accent2">
+          <span class="card-tag">Type 02</span>
+          <h3>Unstructured Data</h3>
+          <p>Raw text, audio, video, images. Example: newspaper archives, WhatsApp voice notes, CCTV footage. Hardest to process but most abundant.</p>
+        </div>
+        <div class="card card-accent3">
+          <span class="card-tag">Type 03</span>
+          <h3>Semi-structured Data</h3>
+          <p>JSON, XML — data with some tags but no fixed schema. Example: social media posts, API responses from government portals.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem" class="reveal">
+      <h3 style="font-family:var(--head);font-weight:700;font-size:1.25rem;letter-spacing:-0.01em;margin-bottom:1.5rem">The Data Pipeline — From Raw to Ready</h3>
+      <div class="pipeline">
+        <div class="pipe-step"><strong>Collect</strong><small>INGESTION</small></div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step"><strong>Clean</strong><small>PREPROCESSING</small></div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step"><strong>Label</strong><small>ANNOTATION</small></div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step"><strong>Split</strong><small>TRAIN / VAL / TEST</small></div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step"><strong>Train</strong><small>MODEL FITTING</small></div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step"><strong>Evaluate</strong><small>METRICS</small></div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step"><strong>Deploy</strong><small>PRODUCTION</small></div>
+      </div>
+      <p style="color:var(--muted);font-size:0.88rem;font-style:italic">Each arrow represents real engineering work. UmkhoAI's pipeline currently ingests South African news feeds, parliament records, court judgments, and SABC transcripts.</p>
+    </div>
+
+    <div style="margin-top:3rem" class="reveal">
+      <h3 style="font-family:var(--head);font-weight:700;font-size:1.25rem;letter-spacing:-0.01em;margin-bottom:1.5rem">Data Training: How AI Learns</h3>
+      <div class="two-col">
+        <div>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <h4>Step 1: Tokenisation</h4>
+              <p>Text is broken into chunks called "tokens." "UmkhoAI" might become ["Um", "kho", "AI"] — or a single token. Zulu and Xhosa require special tokenisers that understand click consonants and noun-class prefixes.</p>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <h4>Step 2: Vectorisation</h4>
+              <p>Each token becomes a list of numbers (a "vector" or "embedding") that captures its meaning. "Parliament" and "legislature" would have vectors close together in this high-dimensional space.</p>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <h4>Step 3: Training Loop</h4>
+              <p>The model makes predictions, compares them to correct answers (labels), measures the error (loss), then adjusts its internal weights to do better next time. This repeats millions of times.</p>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <h4>Step 4: Fine-tuning</h4>
+              <p>A general model is adapted to a specific task — e.g., a base LLM fine-tuned on South African journalism to understand political context, place names, and local idioms.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="code">
+<span class="cm"># A simplified training loop in Python</span>
+<span class="ck">for</span> <span class="cn">epoch</span> <span class="ck">in</span> <span class="cn">range</span>(<span class="cs">num_epochs</span>):
+    <span class="ck">for</span> <span class="cn">batch</span> <span class="ck">in</span> <span class="cn">dataloader</span>:
+        
+        <span class="cm"># Forward pass: model makes prediction</span>
+        <span class="cn">outputs</span> = <span class="cn">model</span>(<span class="cn">batch</span>[<span class="cs">'text'</span>])
+        
+        <span class="cm"># Compare prediction to true label</span>
+        <span class="cn">loss</span> = <span class="cn">criterion</span>(<span class="cn">outputs</span>, <span class="cn">batch</span>[<span class="cs">'label'</span>])
+        
+        <span class="cm"># Backward pass: adjust weights</span>
+        <span class="cn">optimizer</span>.<span class="cn">zero_grad</span>()
+        <span class="cn">loss</span>.<span class="cn">backward</span>()     <span class="cm"># backpropagation</span>
+        <span class="cn">optimizer</span>.<span class="cn">step</span>()    <span class="cm"># update weights</span>
+        
+    <span class="cm"># Evaluate on validation set</span>
+    <span class="cn">val_loss</span> = <span class="cn">evaluate</span>(<span class="cn">model</span>, <span class="cn">val_data</span>)
+    <span class="cc">print</span>(<span class="cs">f"Epoch {epoch}: loss={val_loss:.4f}"</span>)
+          </div>
+          <div class="concept">
+            <strong>🇿🇦 UmkhoAI Context</strong>
+            UmkhoAI trains on South African language corpora — including isiZulu, isiXhosa, Sesotho, Afrikaans, and more — so it understands context that a general AI like ChatGPT would miss, such as the significance of "Section 25" (property clause) in SA discourse.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Glossary -->
+    <div style="margin-top:3rem" class="reveal">
+      <h3 style="font-family:var(--head);font-weight:700;font-size:1.1rem;letter-spacing:-0.01em;margin-bottom:1rem">Data Science Glossary</h3>
+      <dl class="glossary-grid">
+        <div class="gloss-item"><dt>Dataset</dt><dd>A collection of data examples used to train or evaluate a model.</dd></div>
+        <div class="gloss-item"><dt>Feature</dt><dd>An individual measurable property used as input to a model (e.g., article length, sentiment score).</dd></div>
+        <div class="gloss-item"><dt>Label / Target</dt><dd>The output variable a model tries to predict (e.g., "is this fake news: yes/no").</dd></div>
+        <div class="gloss-item"><dt>Training Set</dt><dd>The portion of data used to train the model — typically 70–80% of total data.</dd></div>
+        <div class="gloss-item"><dt>Validation Set</dt><dd>Data held back to tune hyperparameters and prevent overfitting — typically 10–15%.</dd></div>
+        <div class="gloss-item"><dt>Test Set</dt><dd>Never shown to the model during training. Used only for final performance measurement.</dd></div>
+        <div class="gloss-item"><dt>Overfitting</dt><dd>When a model memorises training data instead of learning general patterns — performs well on training, poorly on new data.</dd></div>
+        <div class="gloss-item"><dt>Bias in Data</dt><dd>When training data over- or under-represents certain groups, causing unfair or inaccurate outputs.</dd></div>
+      </dl>
+    </div>
+
+    <!-- Quiz 1 -->
+    <div class="reveal">
+      <div class="quiz-box">
+        <h3>Module 1 Check-in</h3>
+        <div class="quiz-question" id="q1">
+          <p>A journalist's interview transcript stored as a .txt file is an example of:</p>
+          <div class="quiz-options">
+            <label class="quiz-opt"><input type="radio" name="q1" value="a"/> Structured data</label>
+            <label class="quiz-opt"><input type="radio" name="q1" value="b"/> Semi-structured data</label>
+            <label class="quiz-opt"><input type="radio" name="q1" value="c"/> Unstructured data</label>
+            <label class="quiz-opt"><input type="radio" name="q1" value="d"/> Tokenised data</label>
+          </div>
+        </div>
+        <div class="quiz-question" id="q2">
+          <p>In the training loop, "loss" refers to:</p>
+          <div class="quiz-options">
+            <label class="quiz-opt"><input type="radio" name="q2" value="a"/> The amount of training data that was deleted</label>
+            <label class="quiz-opt"><input type="radio" name="q2" value="b"/> How wrong the model's prediction was compared to the correct answer</label>
+            <label class="quiz-opt"><input type="radio" name="q2" value="c"/> The speed at which training completes</label>
+            <label class="quiz-opt"><input type="radio" name="q2" value="d"/> The number of parameters in the model</label>
+          </div>
+        </div>
+        <button class="quiz-submit" onclick="checkQuiz1()">Check Answers</button>
+        <div id="quiz-result">
+          <span id="quiz-result-text"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MODULE 2: MACHINE LEARNING ═══ -->
+<section class="module-section" id="m2" style="background:var(--soft)">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-num">MODULE 02</span>
+      <h2 class="section-title">Machine<br/><em>Learning</em></h2>
+    </div>
+
+    <div class="two-col reveal">
+      <div>
+        <p style="color:var(--muted);margin-bottom:1.5rem;font-size:1rem">Machine learning is the field where computers learn from data without being explicitly programmed. Instead of writing rules, we show the machine thousands of examples and let it discover the patterns.</p>
+        <div class="concept">
+          <strong>The Key Shift</strong>
+          Traditional programming: <strong>Data + Rules → Output</strong><br/>
+          Machine learning: <strong>Data + Output → Rules</strong>
+        </div>
+        <p style="color:var(--muted);margin-top:1rem">This is why ML is so powerful for journalism — the patterns in 100,000 court judgments are too complex for a human to manually code, but a machine can learn them.</p>
+      </div>
+      <div>
+        <div class="four-col" style="grid-template-columns:1fr 1fr;gap:1rem">
+          <div class="card card-accent">
+            <span class="card-tag">Supervised</span>
+            <h3 style="font-size:0.95rem">Labelled Examples</h3>
+            <p>You provide input + correct answer. Model learns the mapping. E.g., email spam detection.</p>
+          </div>
+          <div class="card card-accent2">
+            <span class="card-tag">Unsupervised</span>
+            <h3 style="font-size:0.95rem">Find Hidden Patterns</h3>
+            <p>No labels — model discovers clusters on its own. E.g., grouping similar news articles.</p>
+          </div>
+          <div class="card card-accent3">
+            <span class="card-tag">Reinforcement</span>
+            <h3 style="font-size:0.95rem">Learn by Reward</h3>
+            <p>Model takes actions and receives rewards/penalties. Used to align LLM responses with human preferences (RLHF).</p>
+          </div>
+          <div class="card" style="border-top:3px solid #8b5cf6">
+            <span class="card-tag" style="color:#8b5cf6">Self-supervised</span>
+            <h3 style="font-size:0.95rem">Label Yourself</h3>
+            <p>Model creates its own labels from raw data. Foundation of GPT-style models: predict the next word.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem" class="reveal">
+      <h3 style="font-family:var(--head);font-weight:700;font-size:1.25rem;letter-spacing:-0.01em;margin-bottom:1.5rem">Key ML Algorithms — What They Do &amp; When to Use Them</h3>
+      <div class="three-col">
+        <div class="card">
+          <span class="card-tag" style="color:var(--accent)">Classification</span>
+          <h3>Decision Trees &amp; Random Forests</h3>
+          <p>Answers yes/no questions in sequence to classify data. Used for: <em>Is this article political misinformation?</em></p>
+          <div style="margin-top:0.75rem;padding:0.5rem;background:var(--soft);border-radius:6px;font-family:var(--mono);font-size:0.7rem;color:var(--muted)">Article mentions politician? → Yes → Contains false statistic? → Yes → FLAG</div>
+        </div>
+        <div class="card">
+          <span class="card-tag" style="color:var(--accent2)">Regression</span>
+          <h3>Linear &amp; Logistic Regression</h3>
+          <p>Predicts a number or probability. Used for: <em>What is the predicted voter turnout in Limpopo based on past data?</em></p>
+          <div style="margin-top:0.75rem;padding:0.5rem;background:var(--soft);border-radius:6px;font-family:var(--mono);font-size:0.7rem;color:var(--muted)">y = β₀ + β₁x₁ + β₂x₂ + ε</div>
+        </div>
+        <div class="card">
+          <span class="card-tag" style="color:var(--accent3)">Clustering</span>
+          <h3>K-Means &amp; DBSCAN</h3>
+          <p>Groups similar items without labels. Used for: <em>Which news stories cluster around the same corruption network?</em></p>
+          <div style="margin-top:0.75rem;padding:0.5rem;background:var(--soft);border-radius:6px;font-family:var(--mono);font-size:0.7rem;color:var(--muted)">→ Group by: entities, dates, amounts, sources</div>
+        </div>
+        <div class="card">
+          <span class="card-tag" style="color:#8b5cf6">NLP</span>
+          <h3>Named Entity Recognition</h3>
+          <p>Identifies people, places, organisations in text automatically. Used for: <em>Extract all company names from 10 years of Zondo Commission testimony.</em></p>
+        </div>
+        <div class="card">
+          <span class="card-tag" style="color:var(--accent)">NLP</span>
+          <h3>Sentiment Analysis</h3>
+          <p>Determines emotional tone (positive/negative/neutral). Used for: <em>Track public sentiment on load-shedding across 50,000 tweets over 2 years.</em></p>
+        </div>
+        <div class="card">
+          <span class="card-tag" style="color:var(--accent2)">Retrieval</span>
+          <h3>Vector Search (RAG)</h3>
+          <p>Converts documents to vectors, finds semantically similar ones. Foundation of UmkhoAI's knowledge retrieval. Used for: <em>Find all past stories similar to this new lead.</em></p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem" class="reveal">
+      <h3 style="font-family:var(--head);font-weight:700;font-size:1.1rem;letter-spacing:-0.01em;margin-bottom:1rem">Evaluating ML Models</h3>
+      <div class="four-col">
+        <div class="card card-accent"><span class="card-tag">Metric</span><h3>Accuracy</h3><p>% of predictions that were correct. Misleading with imbalanced data.</p></div>
+        <div class="card card-accent"><span class="card-tag">Metric</span><h3>Precision</h3><p>Of all "positive" predictions, how many were actually correct? Reduces false alarms.</p></div>
+        <div class="card card-accent"><span class="card-tag">Metric</span><h3>Recall</h3><p>Of all actual positives, how many did we catch? Reduces missed detections.</p></div>
+        <div class="card card-accent"><span class="card-tag">Metric</span><h3>F1 Score</h3><p>Harmonic mean of Precision + Recall. Best overall metric for journalism AI tasks.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MODULE 3: NEURAL NETWORKS ═══ -->
+<section class="module-section" id="m3">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-num">MODULE 03</span>
+      <h2 class="section-title">Neural Networks<br/>&amp; <em>Transformers</em></h2>
+    </div>
+
+    <div class="two-col reveal">
+      <div>
+        <h3 style="font-family:var(--head);font-weight:700;font-size:1.25rem;letter-spacing:-0.01em;margin-bottom:1rem">The Neuron: Nature's Inspiration</h3>
+        <p style="color:var(--muted);margin-bottom:1rem">Artificial neural networks are loosely inspired by the human brain. A neuron receives signals, processes them, and fires an output if the signals are strong enough. Artificial neurons do the same with numbers.</p>
+        <div class="concept">
+          <strong>How an Artificial Neuron Works</strong>
+          Takes N inputs → multiplies each by a weight → sums them all → applies an "activation function" → outputs a number. Stack millions of these in layers and you get a neural network.
+        </div>
+      </div>
+      <div>
+        <div class="card" style="background:#B91C1C;border-color:rgba(255,255,255,0.1)">
+          <div style="color:rgba(255,255,255,0.6);font-size:0.85rem;line-height:2">
+            <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;flex-wrap:wrap">
+              <div style="background:rgba(212,82,10,0.3);border:1px solid var(--accent);border-radius:6px;padding:0.5rem 0.75rem;font-family:var(--mono);font-size:0.7rem;color:#f87845">Inputs<br/>x₁ x₂ x₃</div>
+              <div style="color:rgba(255,255,255,0.3)">× weights<br/>w₁ w₂ w₃</div>
+              <div style="color:rgba(255,255,255,0.3)">→ Σ</div>
+              <div style="background:rgba(26,107,74,0.3);border:1px solid var(--accent2);border-radius:6px;padding:0.5rem 0.75rem;font-family:var(--mono);font-size:0.7rem;color:#4ade80">Activation<br/>ReLU / Sigmoid</div>
+              <div style="color:rgba(255,255,255,0.3)">→</div>
+              <div style="background:rgba(30,58,110,0.3);border:1px solid #4a6fa0;border-radius:6px;padding:0.5rem 0.75rem;font-family:var(--mono);font-size:0.7rem;color:#7dd3fc">Output<br/>y</div>
+            </div>
+            <div class="code" style="margin:0">output = <span class="cc">ReLU</span>(<span class="cs">w1</span>*x1 + <span class="cs">w2</span>*x2 + <span class="cs">w3</span>*x3 + <span class="ck">bias</span>)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem" class="reveal">
+      <h3 style="font-family:var(--head);font-weight:700;font-size:1.25rem;letter-spacing:-0.01em;margin-bottom:1.5rem">Network Architectures — From Simple to State-of-the-Art</h3>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <h4>Feedforward Network (MLP) — 1940s–80s</h4>
+          <p>Layers of neurons flowing in one direction. Good for tabular data (predicting house prices, classifying static data). Not great for sequences or language — it has no memory of what came before.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <h4>Convolutional Neural Networks (CNNs) — 1990s</h4>
+          <p>Detect local patterns with "filters" — originally for images. A CNN "sees" edges, then shapes, then objects. Now also used for text pattern detection. Used for: identifying faces in protest footage, detecting defaced election posters.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <h4>Recurrent Neural Networks (RNNs) / LSTMs — 2000s</h4>
+          <p>Networks with memory — they pass hidden state from step to step, allowing them to process sequences. Used for: time-series prediction (election turnout trends), early machine translation. Slow to train, struggled with long documents.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--accent);width:17px;height:17px;left:calc(-2.5rem - 2px);top:2px"></div>
+          <h4>Transformer — "Attention Is All You Need" (2017)</h4>
+          <p><strong>This is the architecture behind UmkhoAI, GPT-4, Gemini, and all modern LLMs.</strong> Instead of processing text word by word, transformers look at all words simultaneously and compute attention weights — how relevant is each word to every other word? This parallel processing enabled massive scale and understanding of context across entire documents.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <h4>Large Language Models (LLMs) — 2020s</h4>
+          <p>Transformers trained on internet-scale text. Billions of parameters. Can write, summarise, translate, and reason. The foundation of UmkhoAI's cloud inference layer, combined with offline edge models for sovereignty.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem" class="reveal">
+      <h3 style="font-family:var(--head);font-weight:700;font-size:1.1rem;letter-spacing:-0.01em;margin-bottom:1rem">Attention Mechanism: Why Transformers Work</h3>
+      <div class="two-col">
+        <div>
+          <p style="color:var(--muted);margin-bottom:1rem">Attention allows every word to "look at" every other word and decide how relevant it is. In the sentence <em>"The minister signed the bill, but she later denied it"</em>, the model needs to understand that "she" and "denied" both refer to "the minister" — even though they are far apart. Attention makes this connection.</p>
+          <div class="concept">
+            <strong>Query, Key, Value</strong>
+            Think of it like a search engine: your Query is what you're looking for, the Keys are what's available in the document, and the Values are what you get when there's a match. The model learns which connections matter for the task.
+          </div>
+        </div>
+        <div class="card" style="background:#B91C1C;border-color:rgba(255,255,255,0.1)">
+          <div style="font-family:var(--mono);font-size:0.72rem;color:rgba(255,255,255,0.7);line-height:2">
+            <div style="margin-bottom:0.5rem;color:rgba(255,255,255,0.4)">// Attention score calculation</div>
+            <div style="color:#f87845">Attention(Q, K, V)</div>
+            <div style="color:#7dd3fc">&nbsp;&nbsp;= softmax( QKᵀ / √dk ) × V</div>
+            <br/>
+            <div style="color:rgba(255,255,255,0.4)">// Where:</div>
+            <div>Q = Query matrix (what I'm looking for)</div>
+            <div>K = Key matrix (what's available)</div>
+            <div>V = Value matrix (information to retrieve)</div>
+            <div>dk = dimension of keys (scaling factor)</div>
+            <br/>
+            <div style="color:#4ade80">// High score = "she" is strongly</div>
+            <div style="color:#4ade80">// related to "minister" ✓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MODULE 4: ARCHITECTURE ═══ -->
+<section class="module-section" id="m4" style="background:var(--soft)">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-num">MODULE 04</span>
+      <h2 class="section-title">UmkhoAI<br/><em>System Architecture</em></h2>
+    </div>
+
+    <p class="reveal" style="color:var(--muted);max-width:680px;margin-bottom:2rem;font-size:1rem">UmkhoAI is described as Africa's first sovereign AI — meaning the data stays on South African infrastructure, trained on South African content, for South African users. Below is how the entire system is layered. Click any layer to explore.</p>
+
+    <div class="arch-container reveal">
+      <div class="arch-header">
+        <h3><span class="arch-diamond">◈</span> System Architecture</h3>
+        <p>Three layers powering Africa's first sovereign AI. Click any layer to explore exactly how we built it.</p>
+        <div style="display:inline-block;font-family:var(--mono);font-size:0.65rem;background:rgba(212,82,10,0.2);color:#f87845;padding:3px 8px;border-radius:3px;letter-spacing:0.06em;margin-top:0.5rem">◈ DEMO VERSION</div>
+      </div>
+
+      <div class="arch-tabs">
+        <div class="arch-tab active" onclick="showArch('frontend')">Frontend</div>
+        <div class="arch-tab" onclick="showArch('backend')">Backend</div>
+        <div class="arch-tab" onclick="showArch('ai')">AI Engine</div>
+        <div class="arch-tab" onclick="showArch('fullstack')">Full Stack View</div>
+      </div>
+
+      <div class="arch-panel active" id="arch-frontend">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem">
+          <div>
+            <div style="font-family:var(--mono);font-size:0.65rem;letter-spacing:0.06em;color:rgba(255,255,255,0.4);text-transform:uppercase;margin-bottom:0.25rem">Layer</div>
+            <div style="font-family:var(--head);font-weight:700;font-size:1.3rem;color:#ffffff">Frontend</div>
+            <div style="font-size:0.82rem;color:rgba(255,255,255,0.5);margin-top:0.25rem">React, Tailwind, BaaS SDK, offline-first data layer and full client architecture.</div>
+          </div>
+          <button onclick="alert('EXPLORE LAYER: Frontend deep-dive would open here in the full UmkhoAI dev portal.')" style="font-family:var(--mono);font-size:0.7rem;background:var(--accent);color:#fff;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;letter-spacing:0.04em">EXPLORE LAYER →</button>
+        </div>
+        <div class="arch-grid">
+          <div class="arch-item">
+            <h4>React + Vite</h4>
+            <p>Component-based UI framework. Each news feed, chat panel, and dashboard tile is a reusable React component. Vite handles fast hot-reload during development.</p>
+            <div><span class="tech-tag">React 18</span><span class="tech-tag">Vite</span><span class="tech-tag">TypeScript</span></div>
+          </div>
+          <div class="arch-item">
+            <h4>Tailwind CSS</h4>
+            <p>Utility-first CSS framework. Allows rapid styling without writing custom CSS files — every class maps to a single style property. Used for responsive design across desktop and mobile.</p>
+            <div><span class="tech-tag">Tailwind v3</span><span class="tech-tag">shadcn/ui</span></div>
+          </div>
+          <div class="arch-item">
+            <h4>Offline-First Data Layer</h4>
+            <p>Critical for South African connectivity conditions. Using IndexedDB and service workers, the app caches recent news, conversations, and user data locally — works with intermittent internet.</p>
+            <div><span class="tech-tag green">IndexedDB</span><span class="tech-tag green">Service Workers</span><span class="tech-tag green">PWA</span></div>
+          </div>
+          <div class="arch-item">
+            <h4>BaaS SDK Integration</h4>
+            <p>Backend-as-a-Service SDK handles authentication, real-time subscriptions, and file storage without bespoke backend code. Researchers authenticate once and their context syncs across devices.</p>
+            <div><span class="tech-tag blue">Supabase SDK</span><span class="tech-tag blue">WebSockets</span><span class="tech-tag blue">Auth</span></div>
+          </div>
+        </div>
+        <div class="sys-diagram" style="margin-top:1.5rem">
+          <div style="font-family:var(--mono);font-size:0.65rem;color:rgba(255,255,255,0.4);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:1rem">Frontend Dashboard · Monitoring UI</div>
+          <div class="sys-layer"><span class="sys-layer-label">user ui</span><div class="sys-layer-bar"><span class="sys-node hot">Chat Interface</span><span class="sys-node hot">News Dashboard</span><span class="sys-node hot">Language Selector</span><span class="sys-node hot">Source Browser</span></div></div>
+          <div class="sys-connector">↕ WebSocket / REST</div>
+          <div class="sys-layer"><span class="sys-layer-label">state</span><div class="sys-layer-bar"><span class="sys-node">React Context</span><span class="sys-node">Zustand Store</span><span class="sys-node">React Query Cache</span></div></div>
+          <div class="sys-connector">↕ Service Worker</div>
+          <div class="sys-layer"><span class="sys-layer-label">offline</span><div class="sys-layer-bar"><span class="sys-node cool">IndexedDB</span><span class="sys-node cool">Cache API</span><span class="sys-node cool">Background Sync</span></div></div>
+        </div>
+      </div>
+
+      <div class="arch-panel" id="arch-backend">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem">
+          <div>
+            <div style="font-family:var(--mono);font-size:0.65rem;letter-spacing:0.06em;color:rgba(255,255,255,0.4);text-transform:uppercase;margin-bottom:0.25rem">Layer</div>
+            <div style="font-family:var(--head);font-weight:700;font-size:1.3rem;color:#ffffff">Backend</div>
+            <div style="font-size:0.82rem;color:rgba(255,255,255,0.5);margin-top:0.25rem">REST API, application services, domain logic, infrastructure adapters.</div>
+          </div>
+          <button onclick="alert('EXPLORE LAYER: Backend deep-dive would open here in the full UmkhoAI dev portal.')" style="font-family:var(--mono);font-size:0.7rem;background:var(--accent2);color:#fff;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;letter-spacing:0.04em">EXPLORE LAYER →</button>
+        </div>
+        <div class="arch-grid">
+          <div class="arch-item">
+            <h4>REST API Gateway</h4>
+            <p>The single entry point for all frontend requests. Handles routing, rate limiting, authentication verification, and request logging. Each endpoint maps to a specific service.</p>
+            <div><span class="tech-tag green">FastAPI</span><span class="tech-tag green">Nginx</span><span class="tech-tag green">JWT Auth</span></div>
+          </div>
+          <div class="arch-item">
+            <h4>Application Services</h4>
+            <p>Business logic layer: news ingestion service, user session management, language detection service, report generation service. Each is independently deployable (microservices architecture).</p>
+            <div><span class="tech-tag">Python</span><span class="tech-tag">Celery</span><span class="tech-tag">Redis Queue</span></div>
+          </div>
+          <div class="arch-item">
+            <h4>Domain Logic</h4>
+            <p>South African specific rules: POPIA compliance for data handling, language routing (which model handles which SA language), source credibility scoring based on MDDA-registered outlets.</p>
+            <div><span class="tech-tag blue">POPIA Layer</span><span class="tech-tag blue">SA Source DB</span></div>
+          </div>
+          <div class="arch-item">
+            <h4>Infrastructure Adapters</h4>
+            <p>Abstraction layer between business logic and external services. Adapters for: South African news APIs, government data portals (data.gov.za), SABC streams, parliamentary monitoring APIs.</p>
+            <div><span class="tech-tag">Adapters Pattern</span><span class="tech-tag">Webhooks</span></div>
+          </div>
+        </div>
+        <div class="sys-diagram" style="margin-top:1.5rem">
+          <div style="font-family:var(--mono);font-size:0.65rem;color:rgba(255,255,255,0.4);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:1rem">Backend · API &amp; Services</div>
+          <div class="sys-layer"><span class="sys-layer-label">gateway</span><div class="sys-layer-bar"><span class="sys-node hot">REST API</span><span class="sys-node hot">Rate Limiter</span><span class="sys-node hot">Auth Middleware</span></div></div>
+          <div class="sys-connector">↓ routes to</div>
+          <div class="sys-layer"><span class="sys-layer-label">services</span><div class="sys-layer-bar"><span class="sys-node">Ingestion Svc</span><span class="sys-node">Chat Svc</span><span class="sys-node">Search Svc</span><span class="sys-node">Report Svc</span></div></div>
+          <div class="sys-connector">↓ reads/writes</div>
+          <div class="sys-layer"><span class="sys-layer-label">data</span><div class="sys-layer-bar"><span class="sys-node cool">PostgreSQL</span><span class="sys-node cool">Pinecone (Vector)</span><span class="sys-node cool">Redis Cache</span><span class="sys-node cool">S3 Storage</span></div></div>
+        </div>
+      </div>
+
+      <div class="arch-panel" id="arch-ai">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem">
+          <div>
+            <div style="font-family:var(--mono);font-size:0.65rem;letter-spacing:0.06em;color:rgba(255,255,255,0.4);text-transform:uppercase;margin-bottom:0.25rem">Layer</div>
+            <div style="font-family:var(--head);font-weight:700;font-size:1.3rem;color:#ffffff">AI Engine</div>
+            <div style="font-size:0.82rem;color:rgba(255,255,255,0.5);margin-top:0.25rem">Two-tier runtime: offline edge model plus cloud-scale inference, retrieval, and memory.</div>
+          </div>
+          <button onclick="alert('EXPLORE LAYER: AI Engine deep-dive would open here in the full UmkhoAI dev portal.')" style="font-family:var(--mono);font-size:0.7rem;background:#7c3aed;color:#fff;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;letter-spacing:0.04em">EXPLORE LAYER →</button>
+        </div>
+        <div style="font-family:var(--mono);font-size:0.65rem;letter-spacing:0.06em;color:rgba(255,255,255,0.5);text-transform:uppercase;margin:1.5rem 0 0.75rem;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:0.75rem">AI ENGINE · INTERNAL ARCHITECTURE</div>
+        <div class="arch-grid" style="grid-template-columns:1fr 1fr 1fr;gap:1rem">
+          <div style="grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+            <div class="arch-item" style="border-color:rgba(124,58,237,0.4)">
+              <h4>Input Matrix · Data Ingestion</h4>
+              <p>All incoming data — user queries, news feeds, documents — is tokenised, language-detected, and vectorised. Zulu/Xhosa inputs are routed to the multilingual encoder first.</p>
+              <div><span class="tech-tag" style="background:rgba(124,58,237,0.2);color:#c4b5fd">Tokeniser</span><span class="tech-tag" style="background:rgba(124,58,237,0.2);color:#c4b5fd">Lang Detect</span><span class="tech-tag" style="background:rgba(124,58,237,0.2);color:#c4b5fd">Embedder</span></div>
+            </div>
+            <div class="arch-item" style="border-color:rgba(212,82,10,0.4)">
+              <h4>Output Matrix · Response Generation</h4>
+              <p>Generated tokens are decoded back to text, checked against safety filters (SA-specific: no incitement content per Film & Publications Board guidelines), then streamed to the client.</p>
+              <div><span class="tech-tag">Decoder</span><span class="tech-tag">Safety Filter</span><span class="tech-tag">Streamer</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="sys-diagram" style="margin-top:1rem">
+          <div style="font-family:var(--mono);font-size:0.65rem;color:rgba(255,255,255,0.4);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:1rem">Full AI Engine Flow</div>
+          <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;align-items:center">
+            <div>
+              <div style="font-family:var(--mono);font-size:0.62rem;color:rgba(255,255,255,0.35);margin-bottom:0.5rem">TIER 1 · EDGE (Offline)</div>
+              <div class="sys-layer-bar" style="flex-direction:column;gap:0.4rem">
+                <span class="sys-node cool" style="text-align:center">Phi-3 Mini / Gemma 2B</span>
+                <span class="sys-node" style="text-align:center;font-size:0.62rem">Runs on device, no internet</span>
+                <span class="sys-node cool" style="text-align:center">SA language fine-tune</span>
+              </div>
+            </div>
+            <div style="text-align:center;color:rgba(255,255,255,0.2)">
+              <div>↔</div>
+              <div style="font-family:var(--mono);font-size:0.58rem;color:rgba(255,255,255,0.2)">smart<br/>routing</div>
+            </div>
+            <div>
+              <div style="font-family:var(--mono);font-size:0.62rem;color:rgba(255,255,255,0.35);margin-bottom:0.5rem">TIER 2 · CLOUD (Online)</div>
+              <div class="sys-layer-bar" style="flex-direction:column;gap:0.4rem">
+                <span class="sys-node hot" style="text-align:center">Large LLM (70B+)</span>
+                <span class="sys-node" style="text-align:center;font-size:0.62rem">RAG pipeline + Vector DB</span>
+                <span class="sys-node hot" style="text-align:center">Conversation Memory</span>
+              </div>
+            </div>
+          </div>
+          <div class="sys-connector" style="margin-top:1rem">↑ ↓</div>
+          <div class="sys-layer"><span class="sys-layer-label">shared</span><div class="sys-layer-bar"><span class="sys-node">Frontend Dashboard</span><span class="sys-node">Monitoring UI</span><span class="sys-node">Backend API</span></div></div>
+        </div>
+      </div>
+
+      <div class="arch-panel" id="arch-fullstack">
+        <div style="font-family:var(--head);font-weight:700;font-size:1.1rem;color:#ffffff;margin-bottom:1.5rem">Full Stack View — All Three Layers</div>
+        <div style="display:grid;grid-template-columns:1fr;gap:0.5rem">
+          <div class="sys-layer" style="flex-direction:column;gap:0.5rem">
+            <div style="font-family:var(--mono);font-size:0.65rem;color:rgba(255,255,255,0.5);letter-spacing:0.06em;text-transform:uppercase">🖥 FRONTEND</div>
+            <div class="sys-layer-bar"><span class="sys-node hot">React UI</span><span class="sys-node hot">Chat Widget</span><span class="sys-node hot">Offline PWA</span><span class="sys-node hot">Lang Selector</span><span class="sys-node hot">BaaS SDK</span></div>
+          </div>
+          <div class="sys-connector">↕ HTTPS / WebSocket</div>
+          <div class="sys-layer" style="flex-direction:column;gap:0.5rem">
+            <div style="font-family:var(--mono);font-size:0.65rem;color:rgba(255,255,255,0.5);letter-spacing:0.06em;text-transform:uppercase">⚙ BACKEND</div>
+            <div class="sys-layer-bar"><span class="sys-node cool">API Gateway</span><span class="sys-node cool">Auth</span><span class="sys-node cool">Ingestion Svc</span><span class="sys-node cool">Chat Svc</span><span class="sys-node cool">POPIA Layer</span></div>
+          </div>
+          <div class="sys-connector">↕ Internal API</div>
+          <div class="sys-layer" style="flex-direction:column;gap:0.5rem">
+            <div style="font-family:var(--mono);font-size:0.65rem;color:rgba(255,255,255,0.5);letter-spacing:0.06em;text-transform:uppercase">🤖 AI ENGINE</div>
+            <div class="sys-layer-bar"><span class="sys-node" style="background:rgba(124,58,237,0.25);color:#c4b5fd">Edge Model</span><span class="sys-node" style="background:rgba(124,58,237,0.25);color:#c4b5fd">Cloud LLM</span><span class="sys-node" style="background:rgba(124,58,237,0.25);color:#c4b5fd">RAG Pipeline</span><span class="sys-node" style="background:rgba(124,58,237,0.25);color:#c4b5fd">Vector DB</span><span class="sys-node" style="background:rgba(124,58,237,0.25);color:#c4b5fd">Memory</span></div>
+          </div>
+          <div class="sys-connector">↕ Data Layer</div>
+          <div class="sys-layer" style="flex-direction:column;gap:0.5rem">
+            <div style="font-family:var(--mono);font-size:0.65rem;color:rgba(255,255,255,0.5);letter-spacing:0.06em;text-transform:uppercase">🗄 DATABASE &amp; STORAGE</div>
+            <div class="sys-layer-bar"><span class="sys-node">PostgreSQL</span><span class="sys-node">Pinecone</span><span class="sys-node">Redis</span><span class="sys-node">S3</span><span class="sys-node">SA News Archive</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MODULE 5: CASE STUDIES ═══ -->
+<section class="module-section" id="m5">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-num">MODULE 05</span>
+      <h2 class="section-title">Case Studies —<br/><em>Try It on UmkhoAI</em></h2>
+    </div>
+
+    <p class="reveal" style="color:var(--muted);max-width:640px;margin-bottom:2.5rem">Each scenario below reflects a real research task. Read the context, then open UmkhoAI's dev site to test it directly — in any of South Africa's 11 official languages.</p>
+
+    <div class="case-study reveal">
+      <div class="case-header">
+        <div class="case-num">01</div>
+        <div>
+          <div class="case-title">Summarising Parliamentary Testimony</div>
+          <div class="case-sub">Summarisation · Named Entity Recognition</div>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-task">
+          <h4>Scenario</h4>
+          <p style="font-size:0.88rem;color:var(--muted);line-height:1.7">You have a lengthy Zondo Commission chapter and need a short brief fast. Paste the text into UmkhoAI and ask it to summarise the key findings and extract all named individuals and organisations.</p>
+        </div>
+        <div class="case-skill">
+          <h4>What the AI is doing</h4>
+          <ul>
+            <li>Named entity extraction across legal text</li>
+            <li>Abstractive summarisation</li>
+            <li>Source-grounded response generation</li>
+          </ul>
+        </div>
+      </div>
+      <div class="case-action">
+        <a class="case-btn" href="https://dev.umkhoai.co.za" target="_blank">Open UmkhoAI and try this →</a>
+      </div>
+    </div>
+
+    <div class="case-study reveal">
+      <div class="case-header">
+        <div class="case-num">02</div>
+        <div>
+          <div class="case-title">Researching a Story in isiZulu</div>
+          <div class="case-sub">Multilingual Retrieval · Translation</div>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-task">
+          <h4>Scenario</h4>
+          <p style="font-size:0.88rem;color:var(--muted);line-height:1.7">Switch UmkhoAI to isiZulu and ask about load-shedding coverage in KwaZulu-Natal. Notice how the model retrieves South African context and responds naturally in the language you chose.</p>
+        </div>
+        <div class="case-skill">
+          <h4>What the AI is doing</h4>
+          <ul>
+            <li>Cross-lingual semantic search</li>
+            <li>Language detection and routing</li>
+            <li>Multilingual response generation</li>
+          </ul>
+        </div>
+      </div>
+      <div class="case-action">
+        <a class="case-btn" href="https://dev.umkhoai.co.za" target="_blank">Open UmkhoAI and try in isiZulu →</a>
+      </div>
+    </div>
+
+    <div class="case-study reveal">
+      <div class="case-header">
+        <div class="case-num">03</div>
+        <div>
+          <div class="case-title">Fact-Checking a Claim in Tshivenda</div>
+          <div class="case-sub">Claim Verification · Minority Language NLP</div>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-task">
+          <h4>Scenario</h4>
+          <p style="font-size:0.88rem;color:var(--muted);line-height:1.7">Paste a viral WhatsApp claim in Tshivenda. Ask UmkhoAI to translate it, identify the verifiable claims within it, and suggest authoritative sources to check against.</p>
+        </div>
+        <div class="case-skill">
+          <h4>What the AI is doing</h4>
+          <ul>
+            <li>Low-resource language processing</li>
+            <li>Claim decomposition</li>
+            <li>Retrieval-augmented verification</li>
+          </ul>
+        </div>
+      </div>
+      <div class="case-action">
+        <a class="case-btn" href="https://dev.umkhoai.co.za" target="_blank">Open UmkhoAI and try in Tshivenda →</a>
+      </div>
+    </div>
+
+    <div class="case-study reveal">
+      <div class="case-header">
+        <div class="case-num">04</div>
+        <div>
+          <div class="case-title">Building a Source Database with AI</div>
+          <div class="case-sub">Data Pipeline · GitHub Integration</div>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-task">
+          <h4>Scenario</h4>
+          <p style="font-size:0.88rem;color:var(--muted);line-height:1.7">Ask UmkhoAI to help you structure a CSV of news sources for your beat — names, URLs, language, reliability notes. Then ask it to write a Python script to keep that list updated automatically.</p>
+        </div>
+        <div class="case-skill">
+          <h4>What the AI is doing</h4>
+          <ul>
+            <li>Structured data generation</li>
+            <li>Code generation for data pipelines</li>
+            <li>Journalist-specific task understanding</li>
+          </ul>
+        </div>
+      </div>
+      <div class="case-action">
+        <a class="case-btn" href="https://dev.umkhoai.co.za" target="_blank">Open UmkhoAI and try this →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ MODULE 6: GITHUB ═══ -->
+<section class="module-section" id="m6" style="background:var(--soft)">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-num">MODULE 06</span>
+      <h2 class="section-title">GitHub for<br/><em>Researchers</em></h2>
+    </div>
+
+    <div class="two-col reveal">
+      <div>
+        <p style="color:var(--muted);margin-bottom:1.5rem">GitHub is version control for your data and code — think of it as track-changes for everything, with a full history you can always revert. For a researcher it means your data pipeline is documented, repeatable, and shareable.</p>
+        <div class="concept">
+          <strong>The core idea</strong>
+          Traditional journalism: story filed, sources in a folder, process invisible. With GitHub: every data source, every cleaning step, every script is recorded with a timestamp and a note. Your methodology becomes auditable.
+        </div>
+        <div style="margin-top:2rem">
+          <h4 style="font-family:var(--head);font-weight:700;font-size:1rem;margin-bottom:1rem;letter-spacing:-0.01em">How it connects to UmkhoAI</h4>
+          <div class="pipeline">
+            <div class="pipe-step"><strong>Collect</strong><small>COMMIT DATA</small></div>
+            <div class="pipe-arrow">→</div>
+            <div class="pipe-step"><strong>Clean</strong><small>PUSH SCRIPTS</small></div>
+            <div class="pipe-arrow">→</div>
+            <div class="pipe-step"><strong>Automate</strong><small>ACTIONS</small></div>
+            <div class="pipe-arrow">→</div>
+            <div class="pipe-step" style="border-color:var(--accent)"><strong>Feed UmkhoAI</strong><small>INGEST</small></div>
+          </div>
+          <p style="color:var(--muted);font-size:0.85rem;margin-top:0.75rem">UmkhoAI's ingestion service can watch a GitHub repository. Clean data you push becomes searchable by the AI automatically.</p>
+        </div>
+      </div>
+
+      <div>
+        <h4 style="font-family:var(--head);font-weight:700;font-size:1rem;margin-bottom:1rem;letter-spacing:-0.01em">Core commands to know</h4>
+        <div class="code">
+<span class="cm"># Clone a repository to your machine</span>
+<span class="ck">git</span> clone https://github.com/yourname/my-beat
+
+<span class="cm"># Stage and commit a file</span>
+<span class="ck">git</span> add sources.csv
+<span class="ck">git</span> commit -m <span class="cs">"Add source list May 2025"</span>
+
+<span class="cm"># Push to GitHub</span>
+<span class="ck">git</span> push origin main
+
+<span class="cm"># Automate with GitHub Actions</span>
+<span class="cm"># .github/workflows/daily.yml</span>
+<span class="cn">on</span>:
+  <span class="cn">schedule</span>:
+    - <span class="cn">cron</span>: <span class="cs">'0 4 * * *'</span>  <span class="cm"># runs 6am SAST</span>
+<span class="cn">jobs</span>:
+  <span class="cn">run</span>:
+    <span class="cn">runs-on</span>: ubuntu-latest
+    <span class="cn">steps</span>:
+      - <span class="cc">uses</span>: actions/checkout@v4
+      - <span class="cc">run</span>: python scraper.py
+        </div>
+        <p style="color:var(--muted);font-size:0.83rem;margin-top:0.75rem">GitHub Actions lets you run scripts on a schedule at no cost. This is how you build a data pipeline that feeds itself — and feeds UmkhoAI — without manual effort every morning.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem" class="reveal">
+      <h3 style="font-family:var(--head);font-weight:700;font-size:1.1rem;letter-spacing:-0.01em;margin-bottom:1.5rem">Three steps from raw data to AI-ready</h3>
+      <div class="three-col">
+        <div class="card card-accent">
+          <span class="card-tag">Step 01</span>
+          <h3>Collect and commit</h3>
+          <p>Download or scrape your data. Commit it to a private GitHub repo with a clear message — date, source, what changed. This is your evidence log.</p>
+        </div>
+        <div class="card card-accent2">
+          <span class="card-tag">Step 02</span>
+          <h3>Clean and automate</h3>
+          <p>Write a cleaning script once. Use GitHub Actions to run it on a schedule. Cleaned files land in a consistent folder the AI knows to watch.</p>
+        </div>
+        <div class="card card-accent3">
+          <span class="card-tag">Step 03</span>
+          <h3>Let UmkhoAI ingest</h3>
+          <p>When new data arrives, UmkhoAI vectorises it and adds it to your knowledge base. Your beat research becomes instantly searchable by the AI.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:2.5rem;padding:2rem;background:#7F1D1D;border-radius:12px" class="reveal">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap">
+        <div>
+          <div style="font-family:var(--mono);font-size:0.68rem;letter-spacing:0.06em;color:rgba(255,255,255,0.5);text-transform:uppercase;margin-bottom:0.5rem">Ready to practise?</div>
+          <div style="font-family:var(--head);font-weight:700;font-size:1.3rem;color:#ffffff;letter-spacing:-0.02em">Open the UmkhoAI dev site</div>
+          <div style="font-size:0.88rem;color:rgba(255,255,255,0.55);margin-top:0.35rem">Test the AI in any South African language. See how it handles your research queries.</div>
+        </div>
+        <a href="https://dev.umkhoai.co.za" target="_blank" style="font-family:var(--mono);font-size:0.8rem;background:#ffffff;color:#7F1D1D;padding:12px 24px;border-radius:5px;text-decoration:none;font-weight:600;letter-spacing:0.04em;white-space:nowrap;flex-shrink:0">dev.umkhoai.co.za →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">◈ <span>Umkho</span>AI Research Academy</div>
+      <div class="footer-txt" style="margin-top:0.5rem">Course Version 1.0 · Africa's First Sovereign AI · Built in South Africa</div>
+    </div>
+    <div style="text-align:right">
+      <div class="footer-txt">11 Official Languages · Offline-First · POPIA Compliant</div>
+      <div class="footer-txt" style="margin-top:0.25rem">© 2025 UmkhoAI — All rights reserved</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ─── PROGRESS BAR ─── */
+window.addEventListener('scroll', () => {
+  const s = document.documentElement.scrollTop;
+  const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  document.getElementById('progress').style.width = (s/h*100)+'%';
+});
+
+/* ─── SCROLL REVEAL ─── */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }});
+}, {threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ─── SMOOTH SCROLL ─── */
+function scrollTo(id){ document.querySelector(id).scrollIntoView({behavior:'smooth'}); }
+
+/* ─── MODULE TABS ─── */
+document.querySelectorAll('.module-tab').forEach((tab, i) => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.module-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+
+/* ─── ARCH TABS ─── */
+function showArch(panel) {
+  document.querySelectorAll('.arch-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.arch-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('arch-'+panel).classList.add('active');
+  event.target.classList.add('active');
+}
+
+/* ─── QUIZ ─── */
+function checkQuiz1() {
+  const a1 = document.querySelector('input[name="q1"]:checked');
+  const a2 = document.querySelector('input[name="q2"]:checked');
+  if (!a1 || !a2) { alert('Please answer both questions.'); return; }
+  const correct1 = a1.value === 'c';
+  const correct2 = a2.value === 'b';
+  const score = (correct1?1:0) + (correct2?1:0);
+  const result = document.getElementById('quiz-result');
+  const txt = document.getElementById('quiz-result-text');
+  result.className = 'show ' + (score>=1?'pass':'fail');
+  txt.textContent = score === 2
+    ? '✓ Perfect! Both correct. An interview transcript is unstructured data, and "loss" measures prediction error.'
+    : score === 1
+    ? `✓ One correct, one to review. Transcript = unstructured data (C). Loss = prediction error measurement (B).`
+    : '✗ Both need review. Transcript = unstructured data (C). Loss = how wrong the prediction was (B).';
+}
+
+/* ─── CHAT ─── */
+let currentLang = 'en';
+const langNames = {en:'English (ZA)',zu:'isiZulu',xh:'isiXhosa',af:'Afrikaans',st:'Sesotho',tn:'Setswana',nso:'Sepedi',ts:'Xitsonga',ss:'siSwati',ve:'Tshivenda',nr:'isiNdebele'};
+const greetings = {
+  en: "How can I assist your research today? I have access to South African news archives, parliamentary records, court judgments, and can respond in all 11 official languages.",
+  zu: "Sawubona! Ngingakusiza kanjani namuhla? Nginolwazi lwezindaba zaseNingizimu Afrika, amarekhodi ephalamende, nezinqumo zamakofi.",
+  xh: "Molo! Ndingakunceda njani namhlanje? Ndineenkcukacha zeendaba zeMzantsi Afrika, amaxwebhu ephalamende, nezigqibo zamatyala.",
+  af: "Goeie dag! Hoe kan ek u navorsing vandag help? Ek het toegang tot Suid-Afrikaanse nuusargiewe, parlementêre rekords en hofuitsprake.",
+  st: "Dumela! Ke ka thusa jwang ho patlisiso ya hao kajeno? Ke na le tsebo ya ditaba tsa Afrika Borwa, dikemmelo tsa palamente, le dikahlolo tsa makgotla.",
+  tn: "Dumela! Ke ka thusa jang ka dipatlisiso tsa gago gompieno? Ke na le kitso ya dikgang tsa Afrika Borwa.",
+  nso: "Dumela! Ke ka thuša bjang dipatlišišong tša gago lehono?",
+  ts: "Xewani! Ndzi nga ku pfuna njhani hi dyondzo ya wena lero?",
+  ss: "Sawubona! Ngingakusita njani emsebentini wakho wekuphenya namuhla?",
+  ve: "Ndaa! Ndi nga ni thusa hani ndzudzuvanyo ya mafhungo lano?",
+  nr: "Lotsha! Nginakusiza njani emibhalweni yakho namhlanje?"
+};
+
+const responses = {
+  en: [
+    "Based on UmkhoAI's South African news corpus, I can provide analysis on this topic. My knowledge includes content from SABC, News24, Daily Maverick, Mail & Guardian, eNCA, and community media across all provinces.",
+    "I'm retrieving relevant South African context for your query. This involves searching through parliamentary Hansards, Zondo Commission records, StatsSA data, and recent news archives.",
+    "As Africa's first sovereign AI, I process this query locally where possible, ensuring your research data stays within South African jurisdiction in compliance with POPIA.",
+    "I've found relevant information across multiple SA sources. Would you like this summarised in another official language, or shall I provide source citations for your story?"
+  ],
+  zu: [
+    "Ngiyabonga umbuzo wakho. Ngikhanda ulwazi lwe-UmkhoAI mayelana nezindaba zaseNingizimu Afrika ukuze ngikusize kahle.",
+    "Ngiyathola ulwazi oluhlobene nombuzo wakho ezindabeni zaseNingizimu Afrika. Ngizoxhumana nawe ngesiZulu nangesiNgisi.",
+    "I-UmkhoAI iyasebenza ngezilimi zonke eziyishumi nanye zaseNingizimu Afrika. Sengitholile ulwazi oluzosiza ucwaningo lwakho."
+  ],
+  xh: [
+    "Enkosi ngombuzo wakho. Ndifumene ulwazi oluluncedo kwizindaba ezinjalo eMzantsi Afrika.",
+    "I-UmkhoAI isebenza ngezilimi zonke ezilishumi elinanye zaseMzantsi Afrika. Ndifumene ulwazi oluza kukunceda."
+  ],
+  af: [
+    "Dankie vir u navraag. UmkhoAI het toegang tot uitgebreide Suid-Afrikaanse nuusargiewe, insluitend Afrikaans-media soos Rapport, Netwerk24 en Volksblad.",
+    "Ek het relevante inligting gevind oor hierdie onderwerp in Suid-Afrikaanse konteks. Wil u dit in Afrikaans of 'n ander amptelike taal ontvang?"
+  ],
+  default: [
+    "UmkhoAI has processed your query in the selected language. I have access to South African content in all 11 official languages, with particular strength in isiZulu, isiXhosa, Afrikaans, and English.",
+    "Your query has been processed. I can provide information, translations, and analysis across all South African official languages. My knowledge of SA-specific context — cultural, political, and geographic — ensures accurate responses."
+  ]
+};
+
+function setChatLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  document.getElementById('chat-lang-display').textContent = 'LANGUAGE: ' + langNames[lang].toUpperCase() + ' · ONLINE';
+  const msgs = document.getElementById('chat-messages');
+  const greeting = greetings[lang] || greetings.en;
+  addMsg('ai', greeting);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function addMsg(role, text) {
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  div.innerHTML = `<div class="msg-avatar">${role==='ai'?'U':'R'}</div><div class="msg-bubble">${text}</div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function addTyping() {
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'msg ai';
+  div.id = 'typing-indicator';
+  div.innerHTML = '<div class="msg-avatar">U</div><div class="msg-bubble"><div class="typing"><span></span><span></span><span></span></div></div>';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typing-indicator');
+  if(t) t.remove();
+}
+
+function getResponse() {
+  const pool = responses[currentLang] || responses.default;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function sendChat() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  addMsg('user', text);
+  input.value = '';
+  addTyping();
+  setTimeout(() => {
+    removeTyping();
+    addMsg('ai', getResponse());
+  }, 1400 + Math.random()*800);
+}
+
+function sendQuick(text) {
+  document.getElementById('chat-input').value = text;
+  sendChat();
+}
+
+function sendChatPrompt(text) {
+  document.getElementById('m5').scrollIntoView({behavior:'smooth'});
+  setTimeout(() => {
+    document.getElementById('chat-input').value = text;
+    sendChat();
+  }, 600);
+}
+
+function openUmkhoChat(prompt) {
+  document.getElementById('chat-input').value = prompt;
+  document.getElementById('m5').scrollIntoView({behavior:'smooth'});
+  setTimeout(sendChat, 600);
+}
+
+/* ─── VIDEO ─── */
+function playVideo() {
+  document.getElementById('video-thumb').style.display = 'none';
+  const embed = document.getElementById('video-embed');
+  embed.style.display = 'block';
+  document.getElementById('yt-iframe').src = 'https://www.youtube.com/embed/RGOj5yH7evk?autoplay=1';
+}
+function playVideo2() {
+  document.getElementById('video-thumb2').style.display = 'none';
+  const embed = document.getElementById('video-embed2');
+  embed.style.display = 'block';
+  document.getElementById('yt-iframe2').src = 'https://www.youtube.com/embed/eB0nUzAI7M8?autoplay=1';
+}
+</script>
+</body>
+</html>
